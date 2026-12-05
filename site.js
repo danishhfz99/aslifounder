@@ -153,7 +153,8 @@
     const d = v.closest('.door');
     const on = () => { if (!reduce) { v.preload = 'auto'; v.play().catch(() => {}); } };
     const off = () => v.pause();
-    d.addEventListener('pointerenter', on); d.addEventListener('pointerleave', off);
+    d.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); }); d.addEventListener('pointerleave', off);
+    addEventListener('pagehide', off);
     d.addEventListener('focus', on); d.addEventListener('blur', off);
   });
 
