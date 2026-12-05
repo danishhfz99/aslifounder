@@ -45,8 +45,19 @@
       store.set('af-wipe', '1');
       wipe.classList.remove('is-leaving'); wipe.classList.add('is-cover');
       setTimeout(() => { location.href = a.getAttribute('href'); }, 520);
+      setTimeout(clearWipe, 2500); /* safety: never leave the cover up */
     });
   });
+  /* back/forward: phones restore the page from memory with the cover still up, so clear it */
+  function clearWipe() {
+    if (!wipe) return;
+    wipe.style.transition = 'none';
+    wipe.classList.remove('is-cover', 'is-leaving');
+    store.set('af-wipe', '0');
+    document.body.classList.add('is-ready');
+    requestAnimationFrame(() => { wipe.style.transition = ''; });
+  }
+  addEventListener('pageshow', (e) => { if (e.persisted) clearWipe(); });
 
   /* phone menu */
   const menu = document.querySelector('.menu');
