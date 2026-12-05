@@ -1,7 +1,9 @@
 # Builds the 4 pages of the Asli Founder site from shared parts.
 # Run: python build.py   (writes index.html, learn.html, shopnomics.html, founders.html)
-import json, pathlib
+import json, pathlib, hashlib
 HERE = pathlib.Path(__file__).parent
+def ver(f):  # cache-buster: changes whenever the file changes
+    return hashlib.md5((HERE / f).read_bytes()).hexdigest()[:8]
 DM = "https://ig.me/m/aslifounder"
 IG = "https://www.instagram.com/aslifounder/"
 DEMO = "https://danishhfz99.github.io/shopnomics/"
@@ -61,7 +63,7 @@ def page(file, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={ver('site.css')}{ver('tokens.css')}{ver('base.css')}">
 <script>document.documentElement.classList.add('js');</script>{extra_head}
 </head>
 <body>
@@ -76,7 +78,7 @@ def page(file, title, desc, body, extra_head=""):
 <div class="wipe" aria-hidden="true"><svg viewBox="0 0 40 40">{TICK}</svg></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v={ver('site.js')}"></script>
 </body>
 </html>
 '''
