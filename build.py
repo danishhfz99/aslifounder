@@ -22,7 +22,7 @@ SPRITE = f'''<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>'''
-PAGES = [("index.html", "Home"), ("learn.html", "Learn"), ("shopnomics.html", "Shopnomics"), ("founders.html", "Why founders")]
+PAGES = [("index.html", "Home"), ("learn.html", "Learn"), ("shopnomics.html", "Shopnomics"), ("services.html", "For startups"), ("founders.html", "Why founders")]
 
 def nav(cur):
     links = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a></li>' for h, t in PAGES[1:])
@@ -245,6 +245,62 @@ shop = f'''<section class="prod-hero on-blue" aria-labelledby="hero-h"><div clas
 <ul class="for__list" data-reveal style="--i:2"><li>Footwear</li><li>Clothing</li><li>Kirana</li><li>Electronics</li><li>Gifts</li><li>Hardware</li><li>Any shop</li></ul>
 </section>'''
 page("shopnomics.html", "Shopnomics by Asli Founder", "Shopnomics keeps a shop's hisaab: profit on every item, what to reorder, and who owes you money.", shop)
+
+# ---------------- SERVICES ----------------
+OFFERS = [
+    ("Website design & development", "A site that sells, not just looks. Fast, mobile-first, built for conversion. We design the journey, write the copy, and ship it live.", "web", ["Landing pages that convert", "Multi-page sites with CMS", "Shopify and WooCommerce stores", "Web apps and dashboards"]),
+    ("Social media marketing", "Content that gets seen, and ads that pay back. From reels to carousels to paid campaigns, we run the whole loop.", "social", ["Instagram and Meta ads", "Reels and short-form video", "Content calendar and creation", "Influencer and creator tie-ups"]),
+    ("Branding & design language", "A visual system you can use everywhere. Logo, colours, type, motion, templates — one kit that makes every touchpoint feel like you.", "brand", ["Brand strategy and positioning", "Logo, palette, typography", "Motion and interaction rules", "Templates for posts, decks, packaging"]),
+    ("Custom software solutions", "Tools that fit your workflow, not the other way. Internal dashboards, customer portals, automation — built once, used daily.", "code", ["Internal tools and admin panels", "Customer-facing portals", "Automation and integrations", "Data pipelines and reporting"]),
+]
+ICONS = {
+    "web": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12h8M8 16h8M12 8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    "social": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="currentColor"/></svg>',
+    "brand": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    "code": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+}
+
+offers_html = ""
+for name, desc, icon_key, bullets in OFFERS:
+    icon = ICONS[icon_key]
+    bullets_html = "".join(f'<li>{b}</li>' for b in bullets)
+    offers_html += f'''<article class="offer" data-reveal><div class="offer__icon">{icon}</div><h3>{name}</h3><p>{desc}</p><ul>{bullets_html}</ul></article>'''
+
+services = hero("For startups and small businesses.", "We have built and grown our own brands — Savera, Riga, Brandkeel. Now we build for you.",
+             f'<a class="btn" href="{DM}" target="_blank" rel="noopener">Start a project {GO}</a>',
+             f'<div class="hero__reel" style="width: min(100%, 420px);">{reel_tile("webinar", "What the live class covers", loop=True, label="Watch us work")}</div>')
+
+services += f'''
+<section class="offers-wrap" aria-labelledby="offers-h">
+<div class="wrap offers__head"><h2 class="h2" id="offers-h" data-reveal>Four things we do, end to end.</h2><p class="lede" data-reveal style="--i:1">No agencies in between. The founders who teach the classes are the ones who ship the work.</p></div>
+<div class="offers__grid">{offers_html}</div>
+</section>
+<section class="how wrap" aria-labelledby="how-h">
+<h2 class="h2" id="how-h" data-reveal style="margin-bottom: var(--space-2xl)">How we work together.</h2>
+<ol class="flow" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap-columns)">
+<li data-reveal><span class="flow__k">1</span><h3>You tell us the goal</h3><p>Revenue target, launch date, or the problem you are stuck on.</p></li>
+<li data-reveal><span class="flow__k">2</span><h3>We scope and quote</h3><p>Fixed scope, fixed price, clear timeline. No hourly surprises.</p></li>
+<li data-reveal><span class="flow__k">3</span><h3>We build, you approve</h3><p>Weekly demos, direct access to the builder. Changes welcome.</p></li>
+<li data-reveal><span class="flow__k">4</span><h3>Launch and hand over</h3><p>Docs, training, and 30 days of support included.</p></li>
+</ol>
+</section>
+<section class="proof wrap" aria-labelledby="proof-h">
+<h2 class="h2" id="proof-h" data-reveal style="margin-bottom: var(--space-2xl)">What we have built for ourselves.</h2>
+<div class="proof__grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap-columns)">
+<div class="proof__card" data-reveal><div class="proof__thumb" style="aspect-ratio:9/16;background:var(--color-ink);border-radius:var(--radius-card);overflow:hidden"><video src="media/saree.mp4" poster="media/saree.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div><h3>Asli Founder</h3><p>This site, the webinar programme, and the teaching framework.</p></div>
+<div class="proof__card" data-reveal><div class="proof__thumb" style="aspect-ratio:9/16;background:var(--color-ink);border-radius:var(--radius-card);overflow:hidden"><video src="media/shopnomics.mp4" poster="media/shopnomics.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div><h3>Shopnomics</h3><p>The hisaab app for shops. Built from our own retail pain.</p></div>
+<div class="proof__card" data-reveal><div class="proof__thumb" style="aspect-ratio:9/16;background:var(--color-ink);border-radius:var(--radius-card);overflow:hidden"><video src="media/costing.mp4" poster="media/costing.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div><h3>Savera</h3><p>Lab-grown diamond jewellery on Blinkit. From zero to recurring revenue.</p></div>
+<div class="proof__card" data-reveal><div class="proof__thumb" style="aspect-ratio:9/16;background:var(--color-ink);border-radius:var(--radius-card);overflow:hidden"><video src="media/china.mp4" poster="media/china.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div><h3>Riga</h3><p>Fashion jewellery on Meesho, Amazon, Flipkart, Myntra. Multi-channel.</p></div>
+</div>
+</section>
+<section class="cta-sec" style="background:var(--color-accent);color:var(--color-accent-ink);padding-block:var(--section-gap);text-align:center" data-reveal>
+<h2 style="font:800 clamp(2.5rem,4vw,3.5rem)/1 var(--font-display);letter-spacing:-0.04em;margin-bottom:var(--space-md)">Ready to build something real?</h2>
+<p class="lede" style="max-width:40ch;margin:0 auto var(--space-xl)">Message us on Instagram. We reply with a plan and a price.</p>
+<a class="btn" href="{DM}" target="_blank" rel="noopener">Start a conversation {GO}</a>
+</section>
+'''
+
+page("services.html", "For startups and small businesses, Asli Founder", "Website design, social media marketing, branding and custom software — built by founders who run their own brands.", services)
 
 # ---------------- STORY ----------------
 ARENAS = [

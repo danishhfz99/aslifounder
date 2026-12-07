@@ -405,6 +405,34 @@ html:not(.js) .progress { display: none; }
 .rules strong { font: 800 clamp(2.25rem, 3.4vw + 0.5rem, 4rem)/1 var(--font-display); letter-spacing: -0.04em; }
 .rules p { font-size: var(--text-lg); color: var(--color-ink-2); max-width: 38ch; }
 
+/* ---------- services page ---------- */
+.offers-wrap { padding-block: var(--section-gap) 0; }
+.offers__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; margin-bottom: var(--space-2xl); }
+.offers__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--gap-columns); }
+.offer { background: var(--color-paper-2); border: 2px solid var(--color-ink); border-radius: var(--radius-card); padding: var(--space-xl); transition: transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.offer:hover { transform: translateY(-6px); border-color: var(--color-accent); }
+.offer__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-card); background: var(--color-haldi); color: var(--color-ink); margin-bottom: var(--space-lg); }
+.offer__icon svg { width: 32px; height: 32px; }
+.offer h3 { font: 800 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.03em; margin-bottom: var(--space-sm); }
+.offer p { color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.5; margin-bottom: var(--space-lg); }
+.offer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.offer li { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-md); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); font-size: var(--text-md); font-weight: 600; }
+.offer li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); flex: none; }
+
+.how { padding-block: var(--section-gap) 0; }
+.flow__k { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); font: 800 var(--text-2xl)/1 var(--font-display); margin-bottom: var(--space-md); }
+.flow h3 { font: 800 var(--text-2xl)/1.05 var(--font-display); letter-spacing: -0.03em; margin-bottom: var(--space-xs); }
+.flow p { color: var(--color-ink-2); font-size: var(--text-lg); max-width: 28ch; }
+
+.proof { padding-block: var(--section-gap) 0; }
+.proof__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap-columns); }
+.proof__card { background: var(--color-paper); border: 2px solid var(--color-ink); border-radius: var(--radius-card); overflow: hidden; transition: transform var(--dur-long) var(--ease-out); }
+.proof__card:hover { transform: translateY(-6px); }
+.proof__thumb { aspect-ratio: 9 / 16; background: var(--color-ink); border-radius: var(--radius-card); overflow: hidden; }
+.proof__thumb video { width: 100%; height: 100%; object-fit: cover; }
+.proof__card h3 { font: 800 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.02em; padding: var(--space-lg) var(--space-lg) var(--space-xs); }
+.proof__card p { font-size: var(--text-md); color: var(--color-ink-2); padding: 0 var(--space-lg) var(--space-xl); max-width: 34ch; }
+
 
 /* ---------- reveal ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
@@ -425,7 +453,7 @@ html:not(.js) .progress { display: none; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 68rem) {
-  .career__grid, .hero__grid, .score__head, .honest__grid, .doors__head, .lesson__grid, .foot__cta, .rules li, .topics-sec__head, .prod-hero__text, .tour__grid, .ravi__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .career__grid, .hero__grid, .score__head, .honest__grid, .doors__head, .lesson__grid, .foot__cta, .rules li, .topics-sec__head, .prod-hero__text, .tour__grid, .ravi__grid, .offers__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .hero__grid { min-height: 0; }
   .hero__reel { justify-self: start; width: min(100%, 300px); }
   .badge { left: auto; right: -40px; }
