@@ -4,83 +4,614 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asli Founder</title>
-<meta name="description" content="Learn business from real founders. Live classes, and Shopnomics, the hisaab app for shops.">
+<meta name="claude:search" content="Asli Founder website: a scroll-built home page where four 3D blocks stack into one business: Asli Learn classes, getting brands online, Shopnomics for retail shops and Sellnomics for online sellers. Visitors drag the stack, play with a true-profit calculator, tap hidden shop costs, swipe myth cards and pick a learning path. Bold blue and yellow, kinetic type.">
+<meta name="description" content="Learn business from real founders. Shopnomics for shops, Sellnomics for online sellers, and help taking your brand online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=8581ce1b89e23ffde497f235">
-<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a straight-talking founder friend; short lines, real maths, no gyaan.
+   IDEA: a business is built in layers, like a stack of blocks: Learn, Online, Shopnomics, Sellnomics.
+   PICTURE: a 3D stack that builds itself as you scroll, then each layer opens into its own toy.
+   COLOUR and TYPE: Founder Blue fields, Haldi Yellow accent, Ink text, warm paper; Anek Latin, condensed for big words.
+   LAYOUT: pinned build scene, then one full band per layer, each with one thing to play with. */
+:root{--blue:#1F3BFF;--yel:#FFE14D;--ink:#0E0E2C;--red:#FF5A36;--paper:#F4F0E8;--white:#fff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(72px,10vw,140px) 0;position:relative}
+.big{font-stretch:78%;font-weight:800;line-height:.92;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.h2{font-size:clamp(44px,7.4vw,108px)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin:20px 0 0}
+.tag{display:inline-block;font-weight:700;font-size:15px;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--yel)}
+.small{font-size:14px;opacity:.75}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:0;font-weight:700;font-size:18px;text-decoration:none;background:var(--ink);color:#fff;transition:background .2s,color .2s}
+.btn.y{background:var(--yel);color:var(--ink)}
+.btn.w{background:#fff;color:var(--ink)}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.btn:hover{background:var(--red);color:#fff}
+
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px -12px rgba(14,14,44,.35);width:min(1000px,calc(100% - 24px))}
+.nav .logo{height:30px;width:auto;margin-right:auto}
+.nav a.l{text-decoration:none;font-weight:600;font-size:16px;padding:10px 14px;border-radius:99px}
+.nav a.l:hover{background:var(--paper)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+#mbtn{display:none;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--yel);font-weight:700}
+#menu{position:fixed;inset:0;z-index:55;background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:90px 28px 40px;gap:6px;clip-path:circle(0% at calc(100% - 50px) 40px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+#menu.open{clip-path:circle(150% at calc(100% - 50px) 40px);visibility:visible}
+#menu a{font-stretch:78%;font-weight:800;font-size:clamp(44px,13vw,72px);line-height:1;text-decoration:none;opacity:0;transform:translateY(30px);transition:.4s}
+#menu.open a{opacity:1;transform:none}
+#menu.open a:nth-child(2){transition-delay:.05s}#menu.open a:nth-child(3){transition-delay:.1s}#menu.open a:nth-child(4){transition-delay:.15s}#menu.open a:nth-child(5){transition-delay:.2s}
+#menu a:last-child{color:var(--yel)}
+@media(max-width:860px){.nav a.l,.nav .btn{display:none}#mbtn{display:block}}
+
+/* loader */
+#load{position:fixed;inset:0;z-index:100;background:var(--blue);color:#fff;display:grid;place-items:center;transition:transform .8s cubic-bezier(.8,0,.2,1)}
+#load.done{transform:translateY(-100%)}
+#load b{font-stretch:75%;font-weight:800;font-size:clamp(90px,22vw,240px);line-height:1;font-variant-numeric:tabular-nums}
+#load svg{width:70px;height:70px;margin:0 auto 6px;display:block}
+#load path{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .9s .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* BUILD scene */
+#build{--bg:var(--blue);--fg:#fff;background:var(--bg);color:var(--fg);transition:background-color .7s,color .7s;height:100svh;position:relative;overflow:hidden}
+#build .in{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:20px;padding-top:70px}
+.copy{position:relative;height:min(520px,70svh);margin-bottom:40px}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.st.on{opacity:1;transform:none;pointer-events:auto}
+.st h1,.st h2{font-size:clamp(44px,min(7.4vw,11.5svh),118px)}
+.st p{font-size:clamp(17px,1.5vw,20px);max-width:28em;margin:18px 0 0}
+.st .k{font-weight:700;font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.st .k i{width:14px;height:14px;border-radius:4px;display:inline-block;box-shadow:inset 0 0 0 2px currentColor}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.doors a{min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff}
+.doors a:hover{background:var(--red)}
+.hint{margin-top:26px;font-weight:600;display:flex;align-items:center;gap:10px}
+.hint span{width:26px;height:40px;border-radius:14px;box-shadow:inset 0 0 0 2px currentColor;position:relative}
+.hint span::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:currentColor;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.steps{position:absolute;left:max(5vw,18px);bottom:28px;display:flex;gap:8px;flex-wrap:wrap}
+.steps b{font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45;transition:.3s}
+.steps b.on{opacity:1;background:var(--fg);color:var(--bg)}
+.scene{position:relative;height:100%;perspective:1800px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.scene:active{cursor:grabbing}
+.iso{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.blk,.cb{position:absolute;transform-style:preserve-3d}
+.fc{position:absolute;left:0;top:0;display:block;width:100%;height:100%;backface-visibility:hidden}
+.fc.t{transform-style:preserve-3d}
+.fc.f{display:flex;align-items:center;justify-content:center;font-weight:800;font-stretch:80%;white-space:nowrap;color:var(--ink)}
+.fc svg{width:100%;height:100%;display:block}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(14,14,44,.45),rgba(14,14,44,0));transform:translateZ(-1px)}
+.drag{position:absolute;right:max(5vw,18px);bottom:30px;font-size:14px;font-weight:600;opacity:.7}
+@media(max-width:860px){
+  #build .in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding-top:64px;padding-bottom:70px;gap:0}
+  .scene{order:-1}
+  .copy{height:250px}
+  .st h1,.st h2{font-size:clamp(40px,11vw,64px)}
+  .st p{font-size:16px;margin-top:10px}
+  .st .k{margin-bottom:6px;font-size:14px}
+  .hint{margin-top:12px}
+  .doors{margin-top:14px;gap:8px}.doors a{min-height:44px;font-size:15px;padding:0 14px}
+  .steps{bottom:18px}.drag{display:none}
+}
+/* static fallback (reduced motion / no library) */
+.static #build{height:auto}
+.static #build .in{grid-template-columns:1fr;padding:110px max(5vw,18px) 60px}
+.static .scene{height:60svh;order:-1}
+.static .copy{height:auto}
+.static .st{position:static;opacity:1;transform:none;margin-bottom:44px}
+.static .steps,.static .hint,.static .drag{display:none}
+
+/* marquee */
+.mq{background:var(--yel);overflow:hidden;padding:18px 0;border-block:2px solid var(--ink)}
+.mq div{display:flex;width:max-content;will-change:transform}
+.mq span{font-stretch:78%;font-weight:800;font-size:clamp(28px,4vw,52px);line-height:1;padding-right:.6em;white-space:nowrap}
+.mq span i{font-style:normal;color:var(--blue)}
+
+/* SELLNOMICS */
+#sell{background:#E7EAFF;color:var(--ink)}
+#sell .h2 em{font-style:normal;color:var(--blue)}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:56px;align-items:start}
+.ctl{display:grid;gap:18px;background:#fff;box-shadow:0 30px 60px -34px rgba(31,59,255,.45);border-radius:24px;padding:26px}
+.ctl label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-weight:600;font-size:16px}
+.ctl output{font-weight:800;font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}
+input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:#D6DBFA}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#D6DBFA}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--yel);margin-top:-10px;border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--yel);border:3px solid var(--ink)}
+.res .lbl{font-size:18px;font-weight:600;opacity:.85}
+.res .num{font-stretch:75%;font-weight:800;font-size:clamp(84px,12vw,170px);line-height:.9;font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}
+.res .num.neg{color:var(--red)}
+.res .vs{font-size:18px;margin-top:8px}
+.res .vs s{opacity:.6}
+.bar{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-top:28px;background:#fff}
+.bar i{height:100%;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);flex:0 0 0;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.legend span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.legend b{width:14px;height:14px;border-radius:4px;display:inline-block}
+.dash{margin-top:clamp(70px,9vw,120px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.board{background:#fff;color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 40px 80px -36px rgba(31,59,255,.45);display:grid;gap:16px}
+.board .top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--paper);border-radius:14px;padding:12px}
+.kpis small{display:block;font-size:13px;opacity:.7}
+.kpis b{font-size:clamp(20px,2.2vw,28px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows{display:grid;gap:9px}
+.rows div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.rows div span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rows em{display:block;height:14px;border-radius:7px;background:var(--blue);transform-origin:0 50%}
+.todo{display:grid;gap:8px}
+.todo div{display:flex;gap:10px;align-items:flex-start;background:#FFF7CC;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+.todo div b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px}
+@media(max-width:860px){.calc,.dash{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:7.5em minmax(0,1fr) 3.6em;font-size:14px}}
+
+/* SHOPNOMICS */
+#shop{background:var(--paper)}
+#shop .h2 em{font-style:normal;color:var(--blue)}
+.saree{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:56px;align-items:center}
+.slip{background:#fff;border-radius:24px;padding:26px;box-shadow:0 30px 60px -30px rgba(14,14,44,.35);position:relative}
+.slip h3{margin:0 0 4px;font-size:24px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips button{min-height:46px;padding:0 16px;border-radius:99px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:16px;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--yel);text-decoration:line-through}
+.chips button:hover{transform:translateY(-2px)}
+.profit{text-align:center}
+.profit .num{font-stretch:75%;font-weight:800;font-size:clamp(110px,16vw,230px);line-height:.85;color:var(--blue);font-variant-numeric:tabular-nums}
+.profit .num.low{color:var(--red)}
+.profit p{font-size:20px;font-weight:600;margin:12px 0 0}
+.tour{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);margin-top:clamp(70px,9vw,120px)}
+.tour .cap{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.tour .cap h3{font-stretch:80%;font-weight:800;font-size:clamp(34px,4vw,56px);line-height:1;margin:0}
+.tour .cap p{margin:14px 0 0;max-width:24em}
+.tour .cap img{display:none}
+.screen{position:sticky;top:15vh;height:70vh;display:flex;align-items:center}
+.laptop{width:100%;background:var(--ink);border-radius:20px;padding:14px;box-shadow:0 40px 80px -30px rgba(14,14,44,.5);transform:perspective(1400px) rotateY(-8deg) rotateX(4deg);transition:transform .6s}
+.laptop:hover{transform:none}
+.laptop .vp{position:relative;aspect-ratio:1600/1025;border-radius:8px;overflow:hidden;background:#fff}
+.laptop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s,transform .8s}
+.laptop img.on{opacity:1;transform:none}
+@media(max-width:860px){.saree,.tour{grid-template-columns:1fr}.screen{display:none}.tour .cap{min-height:0;margin-bottom:48px}.tour .cap img{display:block;margin-top:18px;border-radius:12px;border:6px solid var(--ink)}}
+
+/* ONLINE */
+#online{background:var(--yel);overflow:hidden;padding-bottom:0}
+.road{position:relative;margin-top:40px}
+.track{display:flex;gap:0;width:max-content;position:relative;padding:60px 0 90px max(5vw,18px)}
+.stop{width:min(380px,78vw);padding:0 40px 0 0;position:relative}
+.stop .dot{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--yel);display:grid;place-items:center;font-weight:800;font-size:22px;position:relative;z-index:2;box-shadow:0 0 0 6px var(--yel)}
+.stop h3{font-stretch:80%;font-weight:800;font-size:clamp(32px,3.4vw,46px);line-height:1;margin:150px 0 10px}
+.stop p{margin:0;max-width:18em}
+.road svg.path{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.road svg.path path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.road svg.path path.ghost{stroke:rgba(14,14,44,.18);stroke-dasharray:2 12}
+#scoot{position:absolute;left:0;top:0;width:76px;height:56px;z-index:3;pointer-events:none;will-change:transform}
+@media(min-width:861px) and (max-height:860px){#online{padding-top:84px}#online .big{font-size:clamp(40px,8svh,72px)}.road{margin-top:8px}.track{padding:24px 0 30px max(5vw,18px)}.stop h3{margin-top:80px}}
+@media(max-width:860px){
+  .track{flex-direction:column;width:auto;padding:20px max(5vw,18px) 80px calc(max(5vw,18px) + 84px)}
+  .stop{width:auto;padding:0 0 56px}
+  .stop .dot{position:absolute;left:-84px;top:-6px;width:48px;height:48px;font-size:19px}
+  .stop h3{margin:0 0 8px}
+  #scoot{width:60px;height:44px}
+}
+
+/* LEARN */
+#learn{background:var(--blue);color:#fff}
+#learn .h2 em{font-style:normal;color:var(--yel)}
+.deckwrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:56px}
+.deck{position:relative;height:400px;touch-action:pan-y}
+.card{position:absolute;inset:0;perspective:1400px;cursor:grab;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;border-radius:28px;padding:30px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -25px rgba(0,0,0,.5)}
+.side.a{background:#fff;color:var(--ink)}
+.side.b{background:var(--yel);color:var(--ink);transform:rotateY(180deg)}
+.side .who{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.side.a .who b{background:var(--red);color:#fff;border-radius:99px;padding:3px 10px}
+.side.b .who b{background:var(--ink);color:var(--yel);border-radius:99px;padding:3px 10px}
+.side q{font-stretch:80%;font-weight:800;font-size:clamp(34px,3.8vw,52px);line-height:1;quotes:"\201C" "\201D"}
+.side .ans{font-size:clamp(18px,1.6vw,21px);font-weight:600;line-height:1.4}
+.side .foot{font-size:14px;opacity:.7}
+.dctl{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.paths{display:grid;gap:18px}
+.who4{display:flex;flex-wrap:wrap;gap:10px}
+.who4 button{min-height:46px;padding:0 18px;border-radius:99px;border:2px solid #fff;background:transparent;font-weight:700;font-size:16px;color:#fff}
+.who4 button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.route{display:grid;gap:0;margin-top:6px}
+.route div{display:flex;align-items:center;gap:14px;padding:12px 0;font-weight:700;font-size:clamp(20px,2vw,26px);opacity:0;transform:translateX(-14px);animation:rin .45s forwards}
+.route div b{flex:none;width:40px;height:40px;border-radius:12px;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-size:17px}
+.route div+div{border-top:1.5px dashed rgba(255,255,255,.35)}
+@keyframes rin{to{opacity:1;transform:none}}
+@media(max-width:860px){.deckwrap{grid-template-columns:1fr}.deck{height:380px}}
+
+/* MANIFESTO + CTA */
+#why{background:var(--paper)}
+.words{font-stretch:78%;font-weight:800;font-size:clamp(40px,6.4vw,92px);line-height:1;margin:0;text-wrap:balance}
+.words span{opacity:.14;transition:opacity .25s}
+.words span.on{opacity:1}
+.words span.hl{color:var(--blue)}
+#go{background:var(--ink);color:#fff;text-align:center;overflow:hidden}
+.badge{width:min(260px,58vw);aspect-ratio:1;margin:0 auto 34px;position:relative}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge svg text{font:700 15.5px "Anek Latin",sans-serif;fill:var(--yel);letter-spacing:.5px}
+.badge img{position:absolute;inset:0;margin:auto;width:52%}
+@keyframes spin{to{transform:rotate(360deg)}}
+#go .h2{font-size:clamp(48px,8vw,120px)}
+.mag{display:inline-block;margin-top:36px}
+.mag .btn{min-height:68px;font-size:22px;padding:0 36px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px;text-align:left}
+.keys div{border-radius:18px;background:#1A1A40;padding:18px}
+.keys b{display:block;font-size:26px;font-weight:800;color:var(--yel)}
+.keys span{font-size:15px;opacity:.8}
+@media(max-width:860px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:var(--ink);color:#fff;border-top:1px solid #2A2A55;padding:30px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;font-size:15px}
+footer img{height:34px;width:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer a{text-decoration:none;opacity:.8}footer a:hover{opacity:1;color:var(--yel)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#load{display:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-tick" viewBox="0 0 40 40"><path d="M5 21 l10 11 l20 -26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
-<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-</svg>
-<header class="nav"><div class="wrap nav__in">
-<a class="mark" href="index.html" aria-label="Asli Founder, home"><span class="mark__row"><span class="mark__asli">asli</span><svg class="mark__tick" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mark__founder">founder</span></a>
-<ul class="nav__links"><li><a href="learn.html">Learn</a></li><li><a href="shopnomics.html">Shopnomics</a></li><li><a href="services.html">For startups</a></li><li><a href="founders.html">Why founders</a></li></ul>
-<div class="nav__end"><a class="btn btn--line" href="https://ig.me/m/aslifounder" target="_blank" rel="noopener">Message us</a>
-<button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg><use href="#i-menu"/></svg></button></div>
-</div></header>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
-<div class="menu__top"><a class="mark" href="index.html" aria-label="Asli Founder, home"><span class="mark__row"><span class="mark__asli">asli</span><svg class="mark__tick" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mark__founder">founder</span></a><button class="burger" type="button" aria-label="Close menu"><svg><use href="#i-x"/></svg></button></div>
-<ul><li><a href="index.html" style="--i:0" aria-current="page">Home</a></li><li><a href="learn.html" style="--i:1">Learn</a></li><li><a href="shopnomics.html" style="--i:2">Shopnomics</a></li><li><a href="services.html" style="--i:3">For startups</a></li><li><a href="founders.html" style="--i:4">Why founders</a></li></ul>
-<a class="btn" href="https://ig.me/m/aslifounder" target="_blank" rel="noopener">Message @aslifounder <svg aria-hidden="true"><use href="#i-go"/></svg></a>
-</div>
-<main id="main">
-<section class="hero on-blue" aria-labelledby="hero-h"><svg class="bigtick" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="100" d="M5 21 l10 11 l20 -26" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="wrap hero__grid"><div>
-<h1 id="hero-h" data-split>Learn business from real founders.</h1>
-<p class="hero__lede rise">Live classes from working founders, and tools built for real shops.</p>
-<div class="hero__acts rise"><a class="btn" href="https://ig.me/m/aslifounder" target="_blank" rel="noopener">Ask for the next class <svg aria-hidden="true"><use href="#i-go"/></svg></a><button class="btn btn--line btn--play" type="button" data-play="media/saree.mp4" data-poster="media/saree.jpg" data-title="₹500 saree, ₹5 profit"><span class="ring"><svg aria-hidden="true"><use href="#i-play"/></svg></span>Watch a lesson</button></div>
-</div><div class="hero__reel rise" data-loop>
-<button class="reel" type="button" data-play="media/saree.mp4" data-poster="media/saree.jpg" data-title="₹500 saree, ₹5 profit" aria-label="Play video: ₹500 saree, ₹5 profit"><video src="media/saree.mp4" poster="media/saree.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="reel__play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Watch with sound</span></button>
-<button class="btn btn--line" type="button" data-loop-toggle style="margin-top: var(--space-md); min-height: 44px; font-size: var(--text-md)">Pause preview</button>
-</div></div></section><div class="marquee" aria-label="Real founders, Real numbers, Real mistakes, Real wins, No gyaan"><div class="marquee__track"><div class="marquee__group"><span>Real founders</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real numbers</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real mistakes</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real wins</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No gyaan</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="marquee__group" aria-hidden="true"><span>Real founders</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real numbers</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real mistakes</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real wins</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No gyaan</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-<button class="marquee__toggle" type="button">Pause</button></div>
-<section class="score" aria-labelledby="score-h">
-<div class="wrap score__head"><h2 class="h2" id="score-h" data-reveal>What a real founder brings.</h2><p class="lede" data-reveal style="--i:1">Not theory from a stage. What happened, with real money on the line.</p></div>
-<div class="score__pin" data-hpin><ul class="score__track" style="list-style:none;margin:0"><li class="stat"><b >Numbers</b><div><p>Real costs, margins and profit, never round guesses.</p></div></li><li class="stat"><b >Mistakes</b><div><p>What failed, what it cost, and why.</p></div></li><li class="stat"><b >Wins</b><div><p>What worked, and how you can repeat it.</p></div></li><li class="stat"><b >Steps</b><div><p>Things you can do in your business on Monday.</p></div></li><li class="stat"><b >Live</b><div><p>Ask your own question, get a straight answer.</p></div></li></ul></div>
-<div class="progress" aria-hidden="true"><i></i></div>
+<div id="load" aria-hidden="true"><div><svg viewBox="0 0 60 60"><path d="M10 32 L25 46 L52 14" fill="none" stroke="#FFE14D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="lnum">000</b></div></div>
+<div id="prog"></div>
+
+<header class="nav">
+  <a href="#build" aria-label="Asli Founder home" style="margin-right:auto;display:flex"><img class="logo" src="img/logo-dark.png" alt="Asli Founder"></a>
+  <a class="l" href="#sell">Sellnomics</a>
+  <a class="l" href="#shop">Shopnomics</a>
+  <a class="l" href="#online">Go online</a>
+  <a class="l" href="#learn">Asli Learn</a>
+  <a class="btn" href="https://ig.me/m/aslifounder">Message us</a>
+  <button id="mbtn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<nav id="menu" aria-label="Menu">
+  <a href="#sell">Sellnomics</a><a href="#shop">Shopnomics</a><a href="#online">Go online</a><a href="#learn">Asli Learn</a><a href="https://ig.me/m/aslifounder">Message us</a>
+</nav>
+
+<main>
+<section id="build" aria-label="What Asli Founder does">
+  <div class="wrap in">
+    <div class="copy" id="copy"></div>
+    <div class="scene" id="scene" aria-hidden="true"><div class="iso" id="iso"></div></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="drag">Drag the stack to turn it</div>
 </section>
-<section class="doors wrap" aria-labelledby="doors-h">
-<div class="doors__head"><h2 class="h2" id="doors-h" data-reveal>Two ways we can help you.</h2><p class="lede" data-reveal style="--i:1">Learn what works from people doing it, or use tools built for real problems.</p></div>
-<div class="doors__grid">
-<a class="door door--learn" href="learn.html" data-reveal><video src="media/webinar.mp4" poster="media/webinar.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="door__go" aria-hidden="true"><svg><use href="#i-go"/></svg></span><span class="door__verb">Learn</span><span class="door__body"><h3>Live classes in Hinglish and English</h3><p>Business basics first, then e-commerce, then quick commerce.</p></span></a>
-<a class="door door--build" href="shopnomics.html" data-reveal style="--i:1"><video src="media/shopnomics.mp4" poster="media/shopnomics.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="door__go" aria-hidden="true"><svg><use href="#i-go"/></svg></span><span class="door__verb">Build</span><span class="door__body"><h3>Tools for people who run a business</h3><p>First up: Shopnomics, the hisaab app for shops.</p></span></a>
-</div></section>
-<section class="lesson wrap" aria-labelledby="lesson-h">
-<div class="lesson__grid"><div><h2 class="h2" id="lesson-h" data-reveal>Try a lesson in ten seconds.</h2><p class="lede" data-reveal style="--i:1; margin-top: var(--space-md)">It is easy to count only the supplier price. Switch on the costs that hide behind it.</p></div>
-<div class="slip" id="slip" role="group" aria-labelledby="slip-h" data-reveal>
-<div class="slip__head"><h3 id="slip-h">You sold a ₹500 saree.</h3><span>Example numbers</span></div>
-<ul class="slip__rows"><li class="slip__fixed"><span>Sale</span><span>₹500</span></li><li class="slip__fixed"><span>Saree from the supplier</span><span>− ₹300</span></li><li><button class="cost" type="button" aria-pressed="false" data-amt="60"><span class="cost__name"><span class="cost__sw" aria-hidden="true"></span>Shop rent</span><span class="cost__amt">− ₹60</span></button></li><li><button class="cost" type="button" aria-pressed="false" data-amt="50"><span class="cost__name"><span class="cost__sw" aria-hidden="true"></span>Staff salary</span><span class="cost__amt">− ₹50</span></button></li><li><button class="cost" type="button" aria-pressed="false" data-amt="30"><span class="cost__name"><span class="cost__sw" aria-hidden="true"></span>Discount after bargaining</span><span class="cost__amt">− ₹30</span></button></li><li><button class="cost" type="button" aria-pressed="false" data-amt="20"><span class="cost__name"><span class="cost__sw" aria-hidden="true"></span>Credit never paid back</span><span class="cost__amt">− ₹20</span></button></li><li><button class="cost" type="button" aria-pressed="false" data-amt="15"><span class="cost__name"><span class="cost__sw" aria-hidden="true"></span>Electricity</span><span class="cost__amt">− ₹15</span></button></li><li><button class="cost" type="button" aria-pressed="false" data-amt="15"><span class="cost__name"><span class="cost__sw" aria-hidden="true"></span>Transport</span><span class="cost__amt">− ₹15</span></button></li><li><button class="cost" type="button" aria-pressed="false" data-amt="5"><span class="cost__name"><span class="cost__sw" aria-hidden="true"></span>Carry bag</span><span class="cost__amt">− ₹5</span></button></li></ul>
-<div class="slip__total"><p>What you keep</p><output class="slip__keep" id="keep" aria-live="polite">₹200</output></div>
-<p class="slip__note" id="note">Tap a cost to add it.</p>
-<div class="slip__acts"><button class="chip" type="button" id="countAll">Count every cost</button><button class="chip chip--quiet" type="button" id="reset">Start over</button></div>
-</div></div></section>
-<section class="rail-sec" aria-labelledby="rail-h" data-rail>
-<div class="wrap rail-sec__head"><h2 class="h2" id="rail-h" data-reveal>Lessons in sixty seconds.</h2>
-<div class="rail-btns"><button type="button" data-dir="-1" aria-label="Previous videos"><svg><use href="#i-go"/></svg></button><button type="button" data-dir="1" aria-label="Next videos"><svg><use href="#i-go"/></svg></button></div></div>
-<ul class="rail" tabindex="0" aria-label="Short lesson videos"><li><button class="reel" type="button" data-play="media/saree.mp4" data-poster="media/saree.jpg" data-title="₹500 saree, ₹5 profit" aria-label="Play video: ₹500 saree, ₹5 profit"><img src="media/saree.jpg" width="540" height="960" alt="" loading="lazy"><span class="reel__play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Play</span></button><h3>₹500 saree, ₹5 profit</h3></li><li><button class="reel" type="button" data-play="media/costing.mp4" data-poster="media/costing.jpg" data-title="₹299 product, ₹10 profit" aria-label="Play video: ₹299 product, ₹10 profit"><img src="media/costing.jpg" width="540" height="960" alt="" loading="lazy"><span class="reel__play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Play</span></button><h3>₹299 product, ₹10 profit</h3></li><li><button class="reel" type="button" data-play="media/china.mp4" data-poster="media/china.jpg" data-title="Buying from China, step by step" aria-label="Play video: Buying from China, step by step"><img src="media/china.jpg" width="540" height="960" alt="" loading="lazy"><span class="reel__play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Play</span></button><h3>Buying from China, step by step</h3></li><li><button class="reel" type="button" data-play="media/shopnomics.mp4" data-poster="media/shopnomics.jpg" data-title="Ravi’s shop" aria-label="Play video: Ravi’s shop"><img src="media/shopnomics.jpg" width="540" height="960" alt="" loading="lazy"><span class="reel__play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Play</span></button><h3>Ravi’s shop</h3></li><li><button class="reel" type="button" data-play="media/webinar.mp4" data-poster="media/webinar.jpg" data-title="What the live class covers" aria-label="Play video: What the live class covers"><img src="media/webinar.jpg" width="540" height="960" alt="" loading="lazy"><span class="reel__play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Play</span></button><h3>What the live class covers</h3></li></ul></section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="sell" class="band">
+  <div class="wrap">
+    <span class="tag">Sellnomics · for online sellers</span>
+    <h2 class="big h2" style="margin-top:22px">Your sales look big.<br><em>Your profit might not.</em></h2>
+    <p class="lede">On marketplaces and quick commerce apps, money leaks after the order: fees, shipping, ads and returns. Move the sliders and watch one order's real profit.</p>
+    <div class="calc">
+      <form class="ctl" id="ctl" onsubmit="return false"></form>
+      <div class="res" aria-live="polite">
+        <div class="lbl">Real profit per order you ship</div>
+        <div class="num" id="pnum">₹0</div>
+        <div class="vs" id="pvs"></div>
+        <div class="bar" id="pbar"></div>
+        <div class="legend" id="plg"></div>
+        <p class="small" style="margin-top:18px">Example numbers. Returned items are counted as coming back sellable.</p>
+      </div>
+    </div>
+    <div class="dash">
+      <div>
+        <h3 class="big" style="font-size:clamp(38px,4.6vw,64px)">Every morning, one screen.</h3>
+        <p class="lede">Upload the order reports you already download. Sellnomics joins every channel and tells you what to fix today: which product loses money, which state returns the most, when to reorder.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="btn y" href="https://ig.me/m/aslifounder">Get early access</a></div>
+        <p class="small" style="margin-top:12px">Send SELL on Instagram. Sellnomics is in early access.</p>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="band">
+  <div class="wrap">
+    <span class="tag">Shopnomics · for retail shops</span>
+    <h2 class="big h2" style="margin-top:22px">The galla says ₹200 profit.<br><em>Is it?</em></h2>
+    <p class="lede">A saree sells for ₹500 and cost ₹300. Tap the costs every shop pays but nobody counts.</p>
+    <div class="saree">
+      <div class="slip">
+        <h3>₹500 saree, cost ₹300</h3>
+        <span class="small">Tap each one to take it out of the profit</span>
+        <div class="chips" id="chips"></div>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn o" id="allc" type="button">Tap all</button><button class="btn o" id="rstc" type="button">Reset</button></div>
+      </div>
+      <div class="profit" aria-live="polite"><div class="num" id="snum">₹200</div><p id="smsg">What the galla tells you</p><p class="small">Example numbers</p></div>
+    </div>
+    <div class="tour">
+      <div id="caps"></div>
+      <div class="screen"><div class="laptop"><div class="vp" id="vp"></div></div></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://danishhfz99.github.io/shopnomics/">Try the free demo</a><a class="btn o" href="https://ig.me/m/aslifounder">Send SHOP on Instagram</a></div>
+  </div>
+</section>
+
+<section id="online" class="band">
+  <div class="wrap">
+    <span class="tag">Go online · e-commerce and quick commerce</span>
+    <h2 class="big h2" style="margin-top:22px">From your shelf to their door in 10 minutes.</h2>
+    <p class="lede">We take your brand from zero to live on the big marketplaces and the 10-minute delivery apps. Six stops. We ride with you.</p>
+  </div>
+  <div class="road" id="road">
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section id="learn" class="band">
+  <div class="wrap">
+    <span class="tag" style="background:var(--yel);color:var(--ink)">Asli Learn · live classes</span>
+    <h2 class="big h2" style="margin-top:22px">Viral advice is free.<br><em>Wrong advice is expensive.</em></h2>
+    <p class="lede">Classes by founders who run real brands, for shop owners, founders, students and anyone about to start. Flip a card: tap it, or swipe it away.</p>
+    <div class="deckwrap">
+      <div>
+        <div class="deck" id="deck"></div>
+        <div class="dctl"><button class="btn w" id="dflip" type="button">Flip card</button><button class="btn o" id="dnext" type="button">Next myth</button></div>
+      </div>
+      <div class="paths">
+        <h3 class="big" style="font-size:clamp(34px,3.6vw,52px)">Who are you?</h3>
+        <div class="who4" id="who4"></div>
+        <div class="route" id="route" aria-live="polite"></div>
+        <div><a class="btn y" href="https://ig.me/m/aslifounder">Ask for the next class</a></div>
+        <p class="small" style="margin:0">Send WEBINAR on Instagram. We reply with the date and how to join.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="band">
+  <div class="wrap"><p class="words" id="words">We don't teach theory. Everything we teach, we run in our own brands first. Real founders. Real numbers. No gyaan.</p></div>
+</section>
+
+<section id="go" class="band">
+  <div class="wrap">
+    <div class="badge"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c">real founders • real numbers • no gyaan • asli •</textPath></text></svg><img src="img/logo-light.png" alt=""></div>
+    <h2 class="big h2">Pick a door.<br>Say hello.</h2>
+    <div class="mag" id="mag"><a class="btn y" href="https://ig.me/m/aslifounder">Message @aslifounder</a></div>
+    <p class="small" style="margin-top:14px">On Instagram: @aslifounder. Send one word and we reply in your DMs.</p>
+    <div class="keys">
+      <div><b>WEBINAR</b><span>Next live class and how to join</span></div>
+      <div><b>SELL</b><span>Sellnomics early access</span></div>
+      <div><b>SHOP</b><span>Shopnomics for your store</span></div>
+      <div><b>ONLINE</b><span>Get your brand selling online</span></div>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="foot on-blue"><div class="wrap">
-<div class="foot__cta"><h2 data-reveal>Send WEBINAR on Instagram.</h2><div data-reveal style="--i:1"><p>Ask for the next date and how to join. We reply in your DMs.</p><a class="btn" href="https://ig.me/m/aslifounder" target="_blank" rel="noopener">Message @aslifounder <svg aria-hidden="true"><use href="#i-go"/></svg></a></div></div>
-<div class="foot__mast"><a class="mark" href="index.html" aria-label="Asli Founder, home"><span class="mark__row"><span class="mark__asli">asli</span><svg class="mark__tick" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mark__founder">founder</span></a><div>
-<ul class="foot__links"><li><a href="learn.html">Learn</a></li><li><a href="shopnomics.html">Shopnomics</a></li><li><a href="services.html">For startups</a></li><li><a href="founders.html">Why founders</a></li><li><a href="https://www.instagram.com/aslifounder/" target="_blank" rel="noopener">Instagram</a></li></ul>
-<p class="foot__small">© 2026 Asli Founder, Kolkata. Shopnomics is made by Asli Founder.</p></div></div>
-</div></footer>
-<dialog class="player" aria-label="Video player"><span class="visually-hidden">Video</span>
-<button class="player__close" type="button" aria-label="Close video"><svg><use href="#i-x"/></svg></button>
-<video controls playsinline preload="none" poster="media/saree.jpg"></video></dialog>
-<div class="wipe" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 21 l10 11 l20 -26" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<footer><div class="wrap"><img src="img/logo-light.png" alt="Asli Founder"><nav><a href="#sell">Sellnomics</a><a href="#shop">Shopnomics</a><a href="#online">Go online</a><a href="#learn">Asli Learn</a><a href="https://www.instagram.com/aslifounder/">Instagram</a></nav><span style="opacity:.7">© 2026 Asli Founder. Shopnomics and Sellnomics are made by Asli Founder.</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="site.js?v=ce9c1e97"></script>
+<script>
+{
+const $=s=>document.querySelector(s), R=(n)=>'₹'+Math.round(n).toLocaleString('en-IN');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap&&window.ScrollTrigger&&!reduce;
+if(!G)document.documentElement.classList.add('static');
+else gsap.registerPlugin(ScrollTrigger),ScrollTrigger.config({ignoreMobileResize:true});
+const mobile=()=>innerWidth<=860;
+
+/* loader */
+(()=>{const L=$('#load');if(reduce){L.remove();return}let t0=performance.now();const n=$('#lnum');
+ const f=t=>{const p=clamp((t-t0)/1000);n.textContent=String(Math.round(p*100)).padStart(3,'0');p<1?requestAnimationFrame(f):(L.classList.add('done'),setTimeout(()=>L.remove(),900))};requestAnimationFrame(f)})();
+
+/* menu */
+const mb=$('#mbtn'),menu=$('#menu');
+mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'}));
+
+/* ---------- BUILD: the stack ---------- */
+const svgLearn=`<svg viewBox="0 0 100 100"><rect x="18" y="14" width="64" height="72" rx="6" fill="#FFF3A8"/><g stroke="#0E0E2C" stroke-width="2" opacity=".35"><path d="M28 34h44M28 46h44M28 58h44M28 70h30"/></g><path d="M30 50l10 10 24-26" fill="none" stroke="#1F3BFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const svgOnline=`<svg viewBox="0 0 100 100"><rect x="16" y="40" width="68" height="44" rx="4" fill="#1F3BFF"/><path d="M12 40l8-18h60l8 18z" fill="#FFE14D"/><path d="M12 40h76" stroke="#0E0E2C" stroke-width="3"/><rect x="42" y="58" width="16" height="26" fill="#fff"/><rect x="22" y="50" width="14" height="12" fill="#fff"/><rect x="64" y="50" width="14" height="12" fill="#fff"/></svg>`;
+const svgShop=`<svg viewBox="0 0 100 100"><path d="M26 12h48v76l-8-6-8 6-8-6-8 6-8-6-8 6z" fill="#fff"/><g fill="#0E0E2C" opacity=".55"><rect x="34" y="24" width="32" height="4"/><rect x="34" y="36" width="22" height="4"/><rect x="34" y="46" width="26" height="4"/></g><rect x="34" y="60" width="32" height="10" rx="2" fill="#FFE14D"/></svg>`;
+const B=[
+ {n:'Asli Learn',f:1,c:['#FFE14D','#EBC72A','#CDAE1A'],top:svgLearn,ink:'#0E0E2C'},
+ {n:'Go online',f:.84,c:['#FFFFFF','#E4E7F5','#C8CDE6'],top:svgOnline,ink:'#0E0E2C'},
+ {n:'Shopnomics',f:.68,c:['#4A60FF','#1F3BFF','#1730D6'],top:svgShop,ink:'#fff'},
+ {n:'Sellnomics',f:.52,c:['#2A2A55','#0E0E2C','#05051A'],top:'',ink:'#FFE14D'}];
+const ST=[
+ {h:'Business,<br>built asli.',p:'Learn from founders who run real brands. See your real numbers. Get your brand selling online and on 10-minute delivery apps.',hint:1},
+ {k:'Asli Learn',h:'Start with the basics nobody teaches.',p:'Margins, fixed costs, break-even, pricing, cash flow. Live classes for shop owners, founders, students and first-timers.',bg:'#1F3BFF',fg:'#fff'},
+ {k:'Go online',h:'Then take it online.',p:'We set your brand up on the big marketplaces and quick commerce apps: listings, photos, launch, ads.'},
+ {k:'Shopnomics',h:'Know what your shop really makes.',p:'Shopnomics turns your daily hisaab into profit per item, stock to reorder and money owed to you.'},
+ {k:'Sellnomics',h:'Know what every order really earns.',p:'Sellnomics reads your marketplace and quick commerce reports and shows profit after fees, ads and returns.'},
+ {h:'One business.<br>Four layers.',p:'Start at any layer. We meet you there.',doors:1}];
+const BG=[['#1F3BFF','#fff'],['#1F3BFF','#fff'],['#FFE14D','#0E0E2C'],['#F4F0E8','#0E0E2C'],['#FFFFFF','#0E0E2C'],['#FFE14D','#0E0E2C']];
+$('#copy').innerHTML=ST.map((s,i)=>`<div class="st${i?'':' on'}">${s.k?`<div class="k"><i style="background:${B[i-1].c[1]}"></i>${s.k}</div>`:''}${i?`<h2 class="big">${s.h}</h2>`:`<h1 class="big">${s.h}</h1>`}<p>${s.p}</p>${s.hint?'<div class="hint"><span></span>Scroll to build it</div>':''}${s.doors?'<div class="doors"><a href="#learn">Learn</a><a href="#online">Go online</a><a href="#shop">Shopnomics</a><a href="#sell">Sellnomics</a></div>':''}</div>`).join('');
+$('#steps').innerHTML=B.map(b=>`<b>${b.n}</b>`).join('');
+const cube=(w,d,h,c,top='',label='',ink='')=>`<div class="cb" style="width:${w}px;height:${d}px"><i class="fc t" style="background:${c[0]};transform:translateZ(${h}px)">${top}</i><i class="fc f" style="background:${c[1]};height:${h}px;top:${d-h}px;transform-origin:50% 100%;transform:rotateX(-90deg);font-size:${Math.round(h*.42)}px;color:${ink}">${label}</i><i class="fc r" style="background:${c[2]};width:${h}px;left:${w-h}px;transform-origin:100% 50%;transform:rotateY(90deg)"></i></div>`;
+const iso=$('#iso'),scene=$('#scene');let S=300,H=60,blks=[],bars=null,P=0,drag=0;
+function build(){if(T3)return build3();
+ const r=scene.getBoundingClientRect();S=Math.round(Math.min(r.width*.62,r.height*.5,360));H=Math.round(S*.19);
+ let html=`<div class="shadow" style="width:${S*1.5}px;height:${S*1.5}px;left:${-S*.25}px;top:${-S*.25}px"></div>`;
+ B.forEach((b,i)=>{const w=Math.round(S*b.f),o=(S-w)/2;let top=b.top;
+  if(i===3){const bw=Math.round(w*.18),gap=(w-bw*3)/4;top=`<div class="bars" style="position:absolute;inset:0;transform-style:preserve-3d">${[.9,1.6,2.4].map((m,j)=>`<div style="position:absolute;left:${gap+j*(bw+gap)}px;top:${w*.5-bw/2}px;transform-style:preserve-3d">${cube(bw,bw,Math.round(H*m),j==2?['#FF7A5C','#FF5A36','#D9441F']:['#FFF08A','#FFE14D','#D9BC1F'])}</div>`).join('')}</div>`}
+  html+=`<div class="blk" style="left:${o}px;top:${o}px">${cube(w,w,H,b.c,top,b.n,b.ink)}</div>`});
+ iso.innerHTML=html;iso.style.marginLeft=iso.style.marginTop=(-S/2)+'px';iso.style.width=iso.style.height=S+'px';
+ blks=[...iso.querySelectorAll('.blk')];bars=iso.querySelector('.bars');render(P)}
+const easeOut=t=>1-Math.pow(1-t,3), back=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+let stage=-1;
+function render(p){if(T3)return render3(p);P=p;const u=p*6;let built=0;
+ blks.forEach((el,i)=>{const q=clamp((u-(i+.55))/.55),z=i*H+(1-back(q))*S*.26*(i+1);built=Math.max(built,z+H);el.style.transform=`translateZ(${z}px)`;el.style.opacity=1});
+ if(bars)bars.style.transform=`scale3d(1,1,${Math.max(.02,easeOut(clamp((u-4.15)/.5)))})`;
+ const rz=clamp(36+p*26+drag,10,80);
+ iso.style.transform=`translateY(${60+built*.25}px) rotateX(57deg) rotateZ(${rz}deg)`;
+ const s=Math.min(5,Math.floor(u));if(s!==stage){stage=s;
+  document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('on',i===s));
+  document.querySelectorAll('#steps b').forEach((e,i)=>e.classList.toggle('on',i===s-1||(s===5)));
+  $('#build').style.setProperty('--bg',BG[s][0]);$('#build').style.setProperty('--fg',BG[s][1])}}
+
+/* real 3D tower (three.js): soft rounded blocks; the CSS cube above is the fallback */
+const T3=!!(window.THREE&&(()=>{try{return !!document.createElement('canvas').getContext('webgl')}catch(e){return false}})());
+let R3,CAM,SC,GRP,M3=[],BARS3=[];
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+function rbox(w,d,h,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;
+ s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const b=Math.min(r*.6,h*.22),g=new THREE.ExtrudeGeometry(s,{depth:h-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b*.9,bevelSegments:6,curveSegments:14});
+ g.rotateX(-Math.PI/2);g.computeBoundingBox();g.translate(0,-g.boundingBox.min.y,0);return g}
+function tex(draw,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
+ const go=()=>{c.getContext('2d').clearRect(0,0,w,h);draw(c.getContext('2d'),()=>{t.needsUpdate=true;R3&&render3(P)})};go();document.fonts&&document.fonts.ready.then(go);return t}
+function build3(){const r=scene.getBoundingClientRect();
+ if(!R3){R3=new THREE.WebGLRenderer({antialias:true,alpha:true});R3.outputEncoding=THREE.sRGBEncoding;R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;
+  R3.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%';scene.appendChild(R3.domElement);iso.style.display='none';
+  SC=new THREE.Scene();CAM=new THREE.PerspectiveCamera(26,1,.1,100);GRP=new THREE.Group();SC.add(GRP);
+  SC.add(new THREE.HemisphereLight(0xffffff,0x8890c0,.75));
+  const k=new THREE.DirectionalLight(0xffffff,.85);k.position.set(-.8,6,1.2);k.castShadow=true;k.shadow.mapSize.set(1024,1024);k.shadow.radius=6;Object.assign(k.shadow.camera,{left:-2,right:2,top:2,bottom:-2});k.shadow.bias=-.002;SC.add(k);
+  const f=new THREE.DirectionalLight(0xfff2dd,.35);f.position.set(3,1.5,1);SC.add(f);
+  const gnd=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.22}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;SC.add(gnd);
+  const H3=.19;
+  B.forEach((b,i)=>{const w=b.f,m=new THREE.Group();
+   const mat=new THREE.MeshPhysicalMaterial({color:lin(b.c[0]),roughness:.42,clearcoat:.6,clearcoatRoughness:.35});
+   const box=new THREE.Mesh(rbox(w,w,H3,w*.16),mat);box.castShadow=box.receiveShadow=true;m.add(box);
+   if(b.top){const d=new THREE.Mesh(new THREE.PlaneGeometry(w*.6,w*.6),new THREE.MeshBasicMaterial({transparent:true,map:tex((x,done)=>{const im=new Image();im.onload=()=>{x.drawImage(im,0,0,512,512);done()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(b.top.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '))},512,512)}));
+    d.rotation.x=-Math.PI/2;d.position.y=H3+.002;m.add(d)}
+   const lb=new THREE.Mesh(new THREE.PlaneGeometry(w*.7,H3*.5),new THREE.MeshBasicMaterial({transparent:true,map:tex((x,done)=>{x.fillStyle=b.ink;x.font="800 92px 'Anek Latin',sans-serif";try{x.fontStretch='condensed'}catch(e){}x.textAlign='center';x.textBaseline='middle';x.fillText(b.n,512,72);done()},1024,144)}));
+   lb.position.set(0,H3/2,w/2+.003);m.add(lb);
+   if(i===3){[.9,1.6,2.4].forEach((s,j)=>{const bw=w*.18,bg=new THREE.Mesh(rbox(bw,bw,H3*s,bw*.28),new THREE.MeshPhysicalMaterial({color:lin(j==2?'#FF5A36':'#FFE14D'),roughness:.4,clearcoat:.6}));
+    bg.position.set(-w*.3+j*w*.3,H3,0);bg.castShadow=true;m.add(bg);BARS3.push(bg)})}
+   GRP.add(m);M3.push(m)})}
+ R3.setPixelRatio(Math.min(devicePixelRatio||1,2));R3.setSize(r.width,r.height,false);CAM.aspect=r.width/Math.max(1,r.height);CAM.updateProjectionMatrix();render3(P)}
+function render3(p){P=p;const u=p*6,H3=.19;let built=0;
+ M3.forEach((m,i)=>{const q=clamp((u-(i+.55))/.55),y=i*H3+(1-back(q))*.26*(i+1);built=Math.max(built,y+H3);m.position.y=y});
+ const g=Math.max(.02,easeOut(clamp((u-4.15)/.5)));BARS3.forEach(b=>b.scale.y=g);
+ GRP.rotation.y=(clamp(30+p*26+drag,0,80))*Math.PI/180;
+ const D=Math.max(4.5,3.9/CAM.aspect),e=40*Math.PI/180,ty=Math.max(built,.9)*.5;
+ CAM.position.set(0,ty+D*Math.sin(e),D*Math.cos(e));CAM.lookAt(0,ty,0);R3.render(SC,CAM);
+ const s=Math.min(5,Math.floor(u));if(s!==stage){stage=s;
+  document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('on',i===s));
+  document.querySelectorAll('#steps b').forEach((e,i)=>e.classList.toggle('on',i===s-1||(s===5)));
+  $('#build').style.setProperty('--bg',BG[s][0]);$('#build').style.setProperty('--fg',BG[s][1])}}
+// drag to turn
+let dx=null;scene.addEventListener('pointerdown',e=>{dx=e.clientX-drag*4});
+addEventListener('pointermove',e=>{if(dx===null)return;drag=clamp((e.clientX-dx)/4,-40,40);render(P)});
+addEventListener('pointerup',()=>{dx=null});addEventListener('pointercancel',()=>{dx=null});
+build();
+if(G){ScrollTrigger.create({trigger:'#build',start:'top top',end:()=>'+='+innerHeight*(mobile()?4.2:5),pin:true,scrub:true,onUpdate:s=>render(s.progress)})}
+else{render(1);document.querySelectorAll('.st').forEach(e=>e.classList.add('on'))}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();roadBuild&&roadBuild()},150)});
+
+/* progress + marquee */
+const prog=$('#prog');let lastY=scrollY,vel=0,mx=0;
+const words='Real founders <i>✓</i> Real numbers <i>✓</i> No gyaan <i>✓</i> Margins <i>✓</i> Break-even <i>✓</i> Listings <i>✓</i> Dark stores <i>✓</i> Stock <i>✓</i> Udhaar <i>✓</i> Ads that pay back <i>✓</i> ';
+const mqEl=$('#mq');mqEl.innerHTML=`<span>${words}</span><span>${words}</span>`;
+(function loop(){const y=scrollY;vel=vel*.9+(y-lastY)*.1;lastY=y;
+ prog.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+ if(!reduce){const w=mqEl.firstChild.offsetWidth;mx-=1+Math.min(14,Math.abs(vel)*.4);if(mx<=-w)mx+=w;mqEl.style.transform=`translateX(${mx}px)`}
+ requestAnimationFrame(loop)})();
+
+/* ---------- SELLNOMICS calculator ---------- */
+const IN=[{id:'P',l:'Selling price',min:199,max:1999,step:10,v:599,f:R},{id:'C',l:'Product cost',min:50,max:1200,step:10,v:180,f:R},{id:'F',l:'Fees and shipping per order',min:0,max:400,step:5,v:110,f:R},{id:'A',l:'Ad spend per order',min:0,max:400,step:5,v:90,f:R},{id:'r',l:'Orders returned',min:0,max:50,step:1,v:20,f:v=>v+'%'},{id:'X',l:'Extra cost per return',min:0,max:200,step:5,v:70,f:R}];
+const SEG=[['C','Product','#4A60FF'],['F','Fees and shipping','#8C9BFF'],['A','Ads','#FF5A36'],['RL','Returns','#B05CFF'],['pr','Your profit','#FFE14D']];
+$('#ctl').innerHTML=IN.map(i=>`<label>${i.l}<output id="o${i.id}"></output><input type="range" id="i${i.id}" min="${i.min}" max="${i.max}" step="${i.step}" value="${i.v}"></label>`).join('');
+$('#plg').innerHTML=SEG.map(s=>`<span><b style="background:${s[2]}"></b>${s[1]}</span>`).join('');
+$('#pbar').innerHTML=SEG.map(s=>`<i id="b${s[0]}" style="background:${s[2]}"></i>`).join('');
+const pnum=$('#pnum');let shown=0;
+function tween(el,from,to,cb){if(reduce||!G){cb(to);return to}const o={v:from};gsap.to(o,{v:to,duration:.6,ease:'power2.out',onUpdate:()=>cb(o.v),overwrite:true});return to}
+function calc(){const v={};IN.forEach(i=>{v[i.id]=+$('#i'+i.id).value;$('#o'+i.id).textContent=i.f(v[i.id])});const r=v.r/100;
+ const pr=(1-r)*(v.P-v.C)-v.F-v.A-r*v.X, RL=r*(v.P-v.C)+r*v.X, parts={C:v.C,F:v.F,A:v.A,RL,pr:Math.max(0,pr)};
+ for(const k in parts)$('#b'+k).style.flexGrow=parts[k];
+ shown=tween(pnum,shown,pr,x=>{pnum.textContent=(x<0?'−':'')+R(Math.abs(x))});pnum.classList.toggle('neg',pr<0);
+ $('#pvs').innerHTML=`Looks like <s>${R(v.P-v.C)}</s> (price minus cost). ${pr<0?'You lose money on every order.':`You keep ${Math.round(pr/v.P*100)}% of the price.`}`}
+$('#ctl').addEventListener('input',calc);calc();
+// board (sample data)
+const CH=[['Marketplace A',42,'₹31,200'],['Marketplace B',27,'₹18,900'],['Marketplace C',14,'₹9,640'],['Quick commerce',17,'₹11,680']];
+const TODO=['Stop ads on SKU-114: it loses ₹38 on every order.','Hero product has 9 days of stock left. Reorder 240 by Friday.','Returns are high in 3 states. Try a small prepaid discount there.'];
+$('#board').innerHTML=`<div class="top"><span>Today · all channels</span><span class="small">Sample data</span></div><div class="kpis">${[['Orders','1,284'],['Delivered','82%'],['Real profit','₹71,420'],['Ads return','3.1×']].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div><div class="rows">${CH.map(c=>`<div><span>${c[0]}</span><em style="width:${c[1]*2}%"></em><span>${c[2]}</span></div>`).join('')}</div><div class="todo">${TODO.map((t,i)=>`<div><b>${i+1}</b>${t}</div>`).join('')}</div>`;
+if(G){gsap.from('#board',{y:80,rotate:-3,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#board',start:'top 85%'}});
+ gsap.from('#board .rows em',{scaleX:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#board',start:'top 75%'}});
+ gsap.from('#board .todo div',{x:40,opacity:0,stagger:.15,duration:.6,scrollTrigger:{trigger:'#board .todo',start:'top 90%'}})}
+
+/* ---------- SHOPNOMICS saree ---------- */
+const COST=[['Shop rent',60],['Staff salary',50],['Electricity',15],['Transport',15],['Bargaining discount',30],['Udhaar never paid',20],['Carry bag',5]];
+$('#chips').innerHTML=COST.map((c,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${c[0]} −₹${c[1]}</button>`).join('');
+const snum=$('#snum');let sv=200;
+function saree(){let p=200,n=0;$('#chips').querySelectorAll('button').forEach(b=>{if(b.getAttribute('aria-pressed')==='true'){p-=COST[b.dataset.i][1];n++}});
+ sv=tween(snum,sv,p,x=>snum.textContent=R(x));snum.classList.toggle('low',p<=40);
+ $('#smsg').textContent=n===0?'What the galla tells you':n===COST.length?'Real profit on a ₹500 saree. Shopnomics shows this for every item.':`${COST.length-n} more hidden cost${COST.length-n>1?'s':''} to go`}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');saree()});
+$('#allc').onclick=()=>{$('#chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','true'));saree()};
+$('#rstc').onclick=()=>{$('#chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));saree()};
+const TOUR=[['shop-overview','Where every ₹100 goes.','Your day on one screen: sales, real profit, and the top things to do today.'],['shop-costing','Profit on every item.','Add rent, staff and bills once. See the true profit and margin on each article, and the price you should charge.'],['shop-stock','Never run out of the bestseller.','How fast each item sells, the day it runs out, and how much to order, festivals included.']];
+$('#caps').innerHTML=TOUR.map((t,i)=>`<div class="cap" data-i="${i}"><h3>${t[1]}</h3><p>${t[2]}</p><img src="img/${t[0]}.webp" alt="Shopnomics ${t[1]}" loading="lazy" width="1600" height="1025"></div>`).join('');
+$('#vp').innerHTML=TOUR.map((t,i)=>`<img src="img/${t[0]}.webp" alt="" class="${i?'':'on'}" width="1600" height="1025">`).join('');
+const vps=[...document.querySelectorAll('#vp img')];
+const capIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vps.forEach((im,i)=>im.classList.toggle('on',i==e.target.dataset.i))}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.cap').forEach(c=>capIO.observe(c));
+
+/* ---------- GO ONLINE road ---------- */
+const STOPS=[['Brand basics','Name, look and packaging that stand out on a small phone screen.'],['Catalogue','Photos, titles and keywords that get your product found.'],['Marketplaces','Accounts, listings and prices that still leave you a profit.'],['Quick commerce','Get into dark stores, the small warehouses behind 10-minute delivery.'],['Ads','Spend that pays back, checked every week, cut when it does not.'],['Reorders and growth','Plan stock so your bestseller never says "out of stock".']];
+const track=$('#track');
+track.innerHTML=`<svg class="path" id="rsvg"><path class="ghost" id="rg"/><path id="rp"/></svg><svg id="scoot" viewBox="0 0 76 56" aria-hidden="true"><rect x="30" y="6" width="26" height="22" rx="4" fill="#FF5A36"/><path d="M8 40h44l8-14h8" fill="none" stroke="#0E0E2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40l6-12h12" fill="none" stroke="#1F3BFF" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="44" r="8" fill="#0E0E2C"/><circle cx="62" cy="44" r="8" fill="#0E0E2C"/><circle cx="14" cy="44" r="3" fill="#FFE14D"/><circle cx="62" cy="44" r="3" fill="#FFE14D"/></svg>`+STOPS.map((s,i)=>`<div class="stop"><div class="dot">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const rp=$('#rp'),rg=$('#rg'),rsvg=$('#rsvg'),scoot=$('#scoot');let rlen=1,rprog=0,roadST=null,roadTw=null;
+function roadDraw(p){rprog=p;rp.style.strokeDashoffset=rlen*(1-p);const pt=rp.getPointAtLength(rlen*p),pt2=rp.getPointAtLength(Math.min(rlen,rlen*p+2));
+ const m=mobile(),a=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;scoot.style.transform=`translate(${pt.x-(m?30:38)}px,${pt.y-(m?36:46)}px) rotate(${m?0:a*.6}deg)`}
+var roadBuild=function(){const dots=[...track.querySelectorAll('.dot')],tr=track.getBoundingClientRect(),m=mobile();
+ const pts=dots.map(d=>{const r=d.getBoundingClientRect();return[r.left-tr.left+r.width/2,r.top-tr.top+r.height/2]});
+ rsvg.setAttribute('width',track.scrollWidth);rsvg.setAttribute('height',track.scrollHeight);
+ let d=`M${m?pts[0][0]:0} ${pts[0][1]-(m?20:0)}`;
+ pts.forEach((p,i)=>{if(m){d+=` L${p[0]} ${p[1]}`}else{const prev=i?pts[i-1]:[0,p[1]];const mid=(prev[0]+p[0])/2;d+=` C${mid} ${p[1]+(i%2?70:-70)} ${mid} ${p[1]+(i%2?70:-70)} ${p[0]} ${p[1]}`}});
+ const last=pts[pts.length-1];d+=m?` L${last[0]} ${track.scrollHeight-20}`:` L${last[0]+300} ${last[1]}`;
+ rp.setAttribute('d',d);rg.setAttribute('d',d);rlen=rp.getTotalLength();rp.style.strokeDasharray=rlen;roadDraw(rprog);
+ if(!G){roadDraw(1);return}
+ roadST&&roadST.kill();roadTw&&roadTw.kill();gsap.set(track,{x:0});
+ if(m){roadST=ScrollTrigger.create({trigger:track,start:'top 70%',end:'bottom 70%',scrub:true,onUpdate:s=>roadDraw(s.progress)})}
+ else{const dist=()=>Math.max(0,track.scrollWidth-innerWidth+80);
+  roadTw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#online',start:'top top',end:()=>'+='+dist(),pin:true,scrub:true,invalidateOnRefresh:true,onUpdate:s=>roadDraw(s.progress)}});roadST=roadTw.scrollTrigger}
+ ScrollTrigger.refresh()};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{roadBuild();build()});else roadBuild();
+
+/* ---------- LEARN deck ---------- */
+const MYTH=[['Sales are up, so profit is up.','Check profit per order after returns, ads and fees. A busy shop can still be losing money.','Lesson from Level 1: Business basics'],
+ ['Just raise the price.','With a 20% margin, a 10% price rise means you can lose up to a third of your sales and still earn the same. Know your number before you move.','Maths: price rise ÷ (margin + price rise)'],
+ ['Discounts bring loyal customers.','Discounts bring discount hunters. 20% off on a 30% margin wipes out two-thirds of your profit on that sale.','Example numbers'],
+ ['List on every app on day one.','Win one channel first. Every new channel adds stock, returns and ads you have to manage.','Lesson from Level 2: Selling online'],
+ ['More stock means more sales.','Dead stock eats cash. Reorder by days of stock left, not by feel.','Lesson from Level 1: Business basics'],
+ ['Get funding first, build later.','Investors back traction. Get repeat customers and clean numbers first.','Lesson from the deep dive: Getting investor-ready']];
+const deck=$('#deck');let order=MYTH.map((_,i)=>i);
+deck.innerHTML=MYTH.map((m,i)=>`<div class="card" data-i="${i}" tabindex="0" role="button" aria-label="Myth: ${m[0]} Tap to see the real answer."><div class="flip"><div class="side a"><div class="who"><b>Viral advice</b></div><q>${m[0]}</q><div class="foot">Tap to flip · swipe for the next one</div></div><div class="side b"><div class="who"><b>Asli answer</b></div><div class="ans">${m[1]}</div><div class="foot">${m[2]}</div></div></div></div>`).join('');
+const cards=[...deck.querySelectorAll('.card')];
+function lay(){order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=99-pos;c.style.transform=pos<3?`translateY(${pos*14}px) scale(${1-pos*.05}) rotate(${pos?(pos%2?3:-3):0}deg)`:'translateY(28px) scale(.9)';c.style.opacity=pos<3?1:0;c.style.pointerEvents=pos?'none':'auto'})}
+function next(dir=1){const c=cards[order[0]];c.style.transition='transform .45s ease-in, opacity .45s';c.style.transform=`translateX(${dir*130}%) rotate(${dir*18}deg)`;c.style.opacity=0;
+ setTimeout(()=>{c.classList.remove('flipped');order.push(order.shift());c.style.transition='';lay()},380)}
+const flip=()=>cards[order[0]].classList.toggle('flipped');
+let sx=null,moved=0;
+deck.addEventListener('pointerdown',e=>{if(!e.target.closest('.card'))return;sx=e.clientX;moved=0;cards[order[0]].style.transition='none'});
+deck.addEventListener('pointermove',e=>{if(sx===null)return;moved=e.clientX-sx;cards[order[0]].style.transform=`translateX(${moved}px) rotate(${moved/18}deg)`});
+const end=()=>{if(sx===null)return;sx=null;const c=cards[order[0]];c.style.transition='';if(Math.abs(moved)>90)next(Math.sign(moved));else{if(Math.abs(moved)<6)flip();lay()}};
+deck.addEventListener('pointerup',end);deck.addEventListener('pointerleave',end);deck.addEventListener('pointercancel',end);
+deck.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1)});
+$('#dflip').onclick=flip;$('#dnext').onclick=()=>next(1);lay();
+const WHO=[['I run a shop',['Business basics: margins and fixed costs','Know your numbers with Shopnomics','Take your shop online']],
+ ['I run a brand',['Business basics: pricing and cash flow','Selling online that stays profitable','Quick commerce and dark stores','Getting investor-ready']],
+ ['I am a student',['Business basics: how money moves','Branding on a small budget','Your first small business']],
+ ['I want to start',['Business basics: break-even first','Choosing what to sell','Sourcing from China, step by step','Your launch checklist']]];
+$('#who4').innerHTML=WHO.map((w,i)=>`<button type="button" aria-pressed="${!i}" data-i="${i}">${w[0]}</button>`).join('');
+const route=i=>{$('#route').innerHTML=WHO[i][1].map((s,j)=>`<div style="animation-delay:${j*.1}s"><b>${j+1}</b>${s}</div>`).join('')};
+$('#who4').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#who4').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));route(b.dataset.i)});route(0);
+
+/* ---------- manifesto words + headings ---------- */
+const W=$('#words');W.innerHTML=W.textContent.split(' ').map(w=>`<span class="${/Real|numbers|gyaan|founders/.test(w)?'hl':''}">${w}</span> `).join('');
+const ws=[...W.querySelectorAll('span')];
+if(G){ScrollTrigger.create({trigger:W,start:'top 80%',end:'bottom 45%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}});
+ gsap.utils.toArray('.band .h2').forEach(h=>gsap.from(h,{y:70,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
+ gsap.from('.stop',{y:40,opacity:0,stagger:.08,duration:.7,scrollTrigger:{trigger:'#road',start:'top 75%'}})}
+else ws.forEach(w=>w.classList.add('on'));
+
+/* magnetic CTA */
+const mag=$('#mag');if(matchMedia('(hover:hover)').matches&&!reduce){mag.addEventListener('pointermove',e=>{const r=mag.getBoundingClientRect();mag.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});mag.addEventListener('pointerleave',()=>{mag.style.transform='';});mag.style.transition='transform .25s'}
+}
+</script>
 </body>
 </html>
