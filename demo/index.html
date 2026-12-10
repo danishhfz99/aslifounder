@@ -522,13 +522,15 @@ setTimeout(()=>afgU.focus(),50);})();</script><div class="afbar" role="note"><b>
 </div>
 <div class="ctas">
   <a class="p" href="https://ig.me/m/aslifounder" target="_blank" rel="noopener">Get mine set up</a>
+  <a class="p" id="pPay" href="https://ig.me/m/aslifounder?text=Send%20me%20the%20payment%20link" target="_blank" rel="noopener">Get payment link · ₹4,999</a>
   <a class="s" href="https://ig.me/m/aslifounder" target="_blank" rel="noopener">See it on my numbers first</a>
 </div>
+<p class="fine">Ready to pay? Message us "Send me the payment link" and we send your Razorpay link on Instagram.</p>
 <p class="fine">"See it on my numbers": send us one Meesho, Amazon or Flipkart report on Instagram and we reply with screenshots of your real profit. All prices in Indian rupees. Taxes extra if applicable.</p>
 </section>
 <script>(()=>{const b=[...document.querySelectorAll('#pchips button')],f=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function up(){const n=Math.max(1,b.filter(x=>x.getAttribute('aria-pressed')==='true').length),d=n>=4?.25:n>=2?.15:0;
-document.getElementById('pSetup').textContent=f(4999+1999*(n-1));document.getElementById('pSetupN').textContent=n===1?'first platform':'₹4,999 + '+(n-1)+' × ₹1,999';
+document.getElementById('pSetup').textContent=f(4999+1999*(n-1));document.getElementById('pPay').textContent='Get payment link · '+f(4999+1999*(n-1));document.getElementById('pSetupN').textContent=n===1?'first platform':'₹4,999 + '+(n-1)+' × ₹1,999';
 document.getElementById('pMonth').textContent=f(749*n*(1-d));document.getElementById('pMonthN').textContent=n+' platform'+(n>1?'s':'')+(d?' · '+d*100+'% off':'');}
 b.forEach(x=>x.addEventListener('click',()=>{const on=x.getAttribute('aria-pressed')==='true';if(on&&b.filter(y=>y.getAttribute('aria-pressed')==='true').length===1)return;x.setAttribute('aria-pressed',String(!on));up();}));up();})();</script><footer>Sample dashboard by Asli Founder · example numbers for a made-up brand · <a href="https://ig.me/m/aslifounder" target="_blank" rel="noopener">Message us on Instagram</a></footer>
 </div>
